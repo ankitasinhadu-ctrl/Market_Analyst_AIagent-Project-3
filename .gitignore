@@ -1,0 +1,22 @@
+# Environment variables (NEVER commit secrets)
+.env
+
+# Python virtual environment
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Scratch experiments and generated reports
+scratch/
+reports/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
