@@ -6,6 +6,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from langchain_core.tools import tool
 
 # Load .env so we can read FMP_API_KEY
 load_dotenv()
@@ -101,6 +102,7 @@ def _call_fmp_key_metrics(ticker: str) -> list:
     response.raise_for_status()
     return response.json()
 
+@tool
 def get_financials(ticker: str) -> dict:
     """
     Fetch key financial data for a publicly traded company.
@@ -148,6 +150,7 @@ def get_financials(ticker: str) -> dict:
         "description": (company.get("description") or "").strip(),
     }
 
+@tool
 def get_key_metrics(ticker: str) -> dict:
     """
     Fetch key financial health metrics for a publicly traded company.

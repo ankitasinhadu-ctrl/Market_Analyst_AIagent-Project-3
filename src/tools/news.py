@@ -6,6 +6,7 @@ import os
 import requests
 from dotenv import load_dotenv
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
+from langchain_core.tools import tool
 
 
 # Load the .env file so we can read NEWS_API_KEY
@@ -46,6 +47,7 @@ def _call_newsapi(query: str, page_size: int = DEFAULT_PAGE_SIZE) -> dict:
     response.raise_for_status()
     return response.json()
 
+@tool
 def search_news(query: str, max_results: int = DEFAULT_PAGE_SIZE) -> list[dict]:
     """
     Search recent news articles about a company or topic.
