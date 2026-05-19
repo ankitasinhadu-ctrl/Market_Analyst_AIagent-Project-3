@@ -17,6 +17,7 @@ if not FMP_API_KEY:
 
 # FMP migrated to /stable/ endpoints — using the new format
 FMP_PROFILE_URL = "https://financialmodelingprep.com/stable/profile"
+FMP_KEY_METRICS_URL = "https://financialmodelingprep.com/stable/key-metrics-ttm"
 
 
 def _format_market_cap(value) -> str:
@@ -37,6 +38,27 @@ def _format_market_cap(value) -> str:
     else:
         return f"${value:,.0f}"
 
+
+def _format_percentage(value) -> str:
+    """Convert a decimal ratio (0.0479) into a readable percentage ('4.79%')."""
+    if value is None:
+        return "N/A"
+    try:
+        return f"{float(value) * 100:.2f}%"
+    except (TypeError, ValueError):
+        return "N/A"
+
+
+
+def _format_ratio(value) -> str:
+    """Format a ratio like current_ratio as a 2-decimal number ('2.04')."""
+    if value is None:
+        return "N/A"
+    try:
+        return f"{float(value):.2f}"
+    except (TypeError, ValueError):
+        return "N/A"
+
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
@@ -55,6 +77,27 @@ def _call_fmp_profile(ticker: str) -> list:
     }
 
     response = requests.get(FMP_PROFILE_URL, params=params, timeout=10)
+    response.raise_for_status()
+    return response.json()
+
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=2, max=10),
+    retry=retry_if_exception_type(requests.RequestException),
+    reraise=True,
+)
+def _call_fmp_key_metrics(ticker: str) -> list:
+    """
+    Low-level call to FMP's /stable/key-metrics-ttm endpoint.
+    Retries up to 3 times on network failures with exponential backoff.
+    Returns the raw JSON response (a list with one metrics dict).
+    """
+    params = {
+        "symbol": ticker,
+        "apikey": FMP_API_KEY,
+    }
+
+    response = requests.get(FMP_KEY_METRICS_URL, params=params, timeout=10)
     response.raise_for_status()
     return response.json()
 
@@ -78,8 +121,9 @@ def get_financials(ticker: str) -> dict:
     try:
         raw = _call_fmp_profile(ticker)
     except requests.RequestException as e:
-        print(f"[get_financials] API call failed after retries: {e}")
-        return {"error": f"API call failed: {str(e)}"}
+        print(f"[get_financials] API call failed after retries (status: {getattr(e.response, 'status_code', 'unknown')})")
+        return {"error": f"API call failed with status {getattr(e.response, 'status_code', 'unknown')}"}
+        
 
     # FMP returns an empty list for unknown tickers
     if not raw:
@@ -102,4 +146,43 @@ def get_financials(ticker: str) -> dict:
         "exchange": company.get("exchange", ""),
         "website": company.get("website", ""),
         "description": (company.get("description") or "").strip(),
+    }
+
+def get_key_metrics(ticker: str) -> dict:
+    """
+    Fetch key financial health metrics for a publicly traded company.
+
+    Args:
+        ticker: Stock ticker symbol (e.g., "TSLA", "META", "GOOGL").
+
+    Returns:
+        A dict with 4 trailing-twelve-month metrics:
+          - return_on_equity (as percentage)
+          - earnings_yield (as percentage; inverse of P/E)
+          - current_ratio (raw number; >1 indicates short-term health)
+          - free_cash_flow_yield (as percentage)
+        Returns {"error": ...} on failure or unknown ticker.
+    """
+    if not ticker or not ticker.strip():
+        return {"error": "Empty ticker provided."}
+
+    ticker = ticker.strip().upper()
+
+    try:
+        raw = _call_fmp_key_metrics(ticker)
+    except requests.RequestException as e:
+        print(f"[get_key_metrics] API call failed after retries (status: {getattr(e.response, 'status_code', 'unknown')})")
+        return {"error": f"API call failed with status {getattr(e.response, 'status_code', 'unknown')}"}
+
+    if not raw:
+        return {"error": f"No metrics data found for ticker '{ticker}'."}
+
+    metrics = raw[0]
+
+    return {
+        "ticker": ticker,
+        "return_on_equity": _format_percentage(metrics.get("returnOnEquityTTM")),
+        "earnings_yield": _format_percentage(metrics.get("earningsYieldTTM")),
+        "current_ratio": _format_ratio(metrics.get("currentRatioTTM")),
+        "free_cash_flow_yield": _format_percentage(metrics.get("freeCashFlowYieldTTM")),
     }
