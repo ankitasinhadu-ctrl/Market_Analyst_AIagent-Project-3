@@ -195,3 +195,18 @@ Build an autonomous LangChain agent that takes a company name as input and produ
 | LangChain API changes between versions | Medium | `requirements.txt` pins exact versions |
 | Agent hallucinates financial data | Medium | AGENTS.md constraint: never fabricate, mark missing as "Data unavailable" |
 | Time overrun on day 3 (agent integration) | High | Reserve day 4 buffer; cut Epic 5.2 (skills docs) first if needed |
+
+### Story 5.4: PDF export (optional polish)
+**As a** user
+**I want** the option to export reports as PDF in addition to Markdown
+**So that** I can share polished reports with non-technical readers
+
+- **Estimate:** 1h
+- **Dependencies:** Story 4.2 (working report generation)
+- **Priority:** Optional — only if Day 5 polish work has time remaining
+- **Definition of Done:**
+  - A `--format pdf` CLI flag is supported alongside the default Markdown output
+  - Generated PDFs preserve headers, lists, and source links
+  - Output saved to `reports/{company}_{timestamp}.pdf`
+  - Falls back to Markdown gracefully if PDF library install fails
+  - Decision (and any deviation) noted in `docs/day5_summary.md`
