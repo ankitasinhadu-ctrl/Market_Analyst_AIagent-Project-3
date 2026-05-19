@@ -84,3 +84,14 @@ Each tool tested independently:
 ---
 
 ## Git History (Day 2)
+
+finished day 2 with Below :
+
+✅ Two production-quality tool wrappers (NewsAPI + FMP profile)
+✅ Bonus: Third tool (FMP key metrics) for richer reports
+✅ Retry logic, error handling, input validation on all three
+✅ Security: no API keys leaked in logs
+✅ Number formatting helpers ($1.54T, 33.22%)
+✅ Comprehensive API documentation covering all endpoints, costs, limits, failure modes
+✅ Architectural decision recorded (live API over RAG)
+✅ Day 2 summary doc
