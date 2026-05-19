@@ -98,6 +98,34 @@ This document covers the external APIs used by the Market Research Agent: authen
 - Input normalization: strips and uppercases ticker before query
 - Defensive check for empty input
 
+### FMP Key Metrics Endpoint (added later)
+
+**Purpose:** Retrieves trailing-twelve-month (TTM) financial health metrics, used by the `get_key_metrics()` tool to enrich the report's financial analysis.
+
+| Property | Value |
+|---|---|
+| Endpoint | `https://financialmodelingprep.com/stable/key-metrics-ttm` |
+| Auth method | API key as `apikey` query parameter |
+| Returns | Trailing 12-month metrics: ROE, earnings yield, current ratio, FCF yield, plus ~40 other fields |
+| Cost per report | $0 (free tier) |
+| Counts toward FMP daily quota | Yes (shares the 250-requests-per-day limit with `/profile`) |
+
+**Known failure modes:**
+- `402 Payment Required` → returned for **unknown tickers** on free tier. The endpoint treats invalid symbols as a "paid feature" rather than returning an empty list (different behavior from `/profile`, which returns `[]` for unknowns)
+- Standard `429 Too Many Requests` if daily quota exceeded
+
+**Mitigations implemented:**
+- Same `tenacity` retry pattern as `/profile`
+- 402 responses caught and converted to user-friendly `{"error": ...}` dict
+- Error messages exclude the request URL to prevent API key leakage in logs
+- Recommended caller pattern: call `get_financials()` first to validate the ticker exists, then call `get_key_metrics()` only if profile data was found
+
+**Metric definitions (for report writing):**
+- **Return on Equity (ROE):** Net income / shareholder equity. High = capital-efficient.
+- **Earnings Yield:** Earnings per share / price (inverse of P/E). High = "cheap" relative to earnings.
+- **Current Ratio:** Current assets / current liabilities. Above 1.0 indicates short-term solvency.
+- **Free Cash Flow Yield:** Free cash flow / market cap. High = strong cash generation per dollar of valuation.
+
 ---
 
 ## Combined Cost Analysis
