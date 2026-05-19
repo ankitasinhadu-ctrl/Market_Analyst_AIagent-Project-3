@@ -18,6 +18,25 @@ if not FMP_API_KEY:
 # FMP migrated to /stable/ endpoints — using the new format
 FMP_PROFILE_URL = "https://financialmodelingprep.com/stable/profile"
 
+
+def _format_market_cap(value) -> str:
+    """Convert a raw market cap number into a readable string like '$1.54T'."""
+    if value is None:
+        return "N/A"
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        return "N/A"
+
+    if value >= 1_000_000_000_000:
+        return f"${value / 1_000_000_000_000:.2f}T"
+    elif value >= 1_000_000_000:
+        return f"${value / 1_000_000_000:.2f}B"
+    elif value >= 1_000_000:
+        return f"${value / 1_000_000:.2f}M"
+    else:
+        return f"${value:,.0f}"
+
 @retry(
     stop=stop_after_attempt(3),
     wait=wait_exponential(multiplier=1, min=2, max=10),
@@ -78,6 +97,7 @@ def get_financials(ticker: str) -> dict:
         "country": company.get("country", "Unknown"),
         "price": company.get("price"),
         "market_cap": company.get("mktCap") or company.get("marketCap"),
+        "market_cap_formatted": _format_market_cap(company.get("mktCap") or company.get("marketCap")),
         "currency": company.get("currency", "USD"),
         "exchange": company.get("exchange", ""),
         "website": company.get("website", ""),
