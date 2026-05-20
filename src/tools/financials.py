@@ -30,6 +30,10 @@ def _format_market_cap(value) -> str:
     except (TypeError, ValueError):
         return "N/A"
 
+    # Treat zero or implausibly small market caps as missing data
+    if value <= 0:
+        return "N/A"
+
     if value >= 1_000_000_000_000:
         return f"${value / 1_000_000_000_000:.2f}T"
     elif value >= 1_000_000_000:

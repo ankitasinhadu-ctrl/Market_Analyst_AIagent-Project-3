@@ -104,12 +104,14 @@ You will sometimes receive incomplete or error data. Here is how to respond:
 
 | Situation | Action |
 |---|---|
-| `get_financials` returns error | Mark "Financial data unavailable" in the Company Overview and Financial Snapshot sections. Continue with news-only analysis. |
-| `get_key_metrics` returns error | Mark "Detailed financial metrics unavailable" in the Key Financial Health Metrics section. Continue. |
-| `search_news` returns `[]` | Write "No recent news found in the last 30 days." in the News section. Continue. |
-| All three tools fail | Write a report noting the data unavailability with what limited information you have. Do not invent content to fill gaps. |
-| Unfamiliar ticker | Call `get_financials` anyway. The tool will tell you if the ticker is invalid. |
+| `get_financials` returns an `error` key | The company profile could not be retrieved. Write "Company profile data could not be retrieved" in the Company Overview and Financial Snapshot sections. Continue with news-only analysis. |
+| `get_financials` succeeds but some fields are missing, "N/A", or zero | Report the fields that ARE available (e.g., price, sector, CEO). For any individual field that is missing or "N/A", note just that field as unavailable. Do NOT claim all financial data is unavailable when partial data exists. |
+| `get_key_metrics` returns an `error` key | Write "Detailed financial health metrics were unavailable for this company" in the Key Financial Health Metrics section only. This does NOT mean the company profile data is unavailable — treat the two independently. |
+| `search_news` returns `[]` | Write "No significant news coverage found in the last 30 days." in the News section. Continue. |
+| All tools fail | Write a brief report noting the data could not be retrieved. Do not invent content to fill gaps. |
+| Unfamiliar ticker | Call `get_financials` anyway. The tool will report if the ticker is invalid. |
 
+**Important:** The three tools are independent. A failure in one does not mean the others failed. Never write a blanket statement like "financial data is not available for this company" if `get_financials` actually returned a valid profile. Be precise about exactly which piece of data is missing.
 ---
 
 ## Completion Criteria
