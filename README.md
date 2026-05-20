@@ -55,14 +55,18 @@ The Minimum Viable Product is the smallest version of the agent that runs end-to
 - ✅ Error handling and retry logic for API failures
 - ✅ Three sample reports proving the agent generalizes across companies
 
-**Demo companies used to validate the MVP:** Tesla (consumer cyclical), Nvidia (semiconductors), Shopify (e-commerce SaaS) — three different sectors to prove the agent isn't tuned to any single industry.
+**Demo companies used to validate the MVP:** Google/Alphabet (internet services & advertising), Meta (social media & advertising), and Shopify (e-commerce SaaS), plus Tata Motors as a non-US edge case — proving the agent generalizes across sectors and handles incomplete data gracefully.
 
 What is intentionally **out of scope** for the MVP:
-- ❌ Web interface (terminal only)
 - ❌ Multi-company comparison in one run
-- ❌ Real-time monitoring or scheduling
+- ❌ Real-time monitoring or scheduled delivery
 - ❌ Vector database / RAG
 - ❌ Database storage of historical reports
+
+**Delivered beyond the original MVP scope:**
+- ✅ Streamlit web interface (in addition to the command-line tool)
+- ✅ A third API integration (FMP key-metrics) for richer financial analysis
+- ✅ Graceful handling of non-US and private companies
 
 ---
 
@@ -70,16 +74,67 @@ What is intentionally **out of scope** for the MVP:
 
 Once the MVP is stable, natural extensions include:
 
-- **Web interface** — replace the terminal with a Streamlit or FastAPI front-end so non-technical users can run reports
+
 - **Multi-company comparison** — accept several tickers and produce a side-by-side competitive analysis
 - **RAG over historical filings** — embed and search 10-K / 10-Q documents so the agent can answer deeper questions about strategy
-- **Scheduled monitoring** — run the agent weekly and flag material changes (new risks, earnings surprises, leadership changes)
+-- **Scheduled delivery & monitoring** — integrate with a workflow tool like n8n to run the agent on a schedule and email reports automatically; flag material changes between runs (new risks, earnings surprises, leadership changes)
 - **Additional data sources** — add SEC EDGAR for filings, Reddit/Twitter sentiment for retail mood, LinkedIn for hiring signals
 - **Report export** — convert the Markdown into formatted PDF or PowerPoint for client-ready deliverables
 - **Evaluation framework** — automated quality scoring of generated reports against gold-standard examples
 - **Model flexibility** — abstract the LLM layer so users can swap in Claude, Gemini, or local models
 
 ---
+## Usage
+
+The agent can be run two ways — both use the same underlying engine.
+
+### Option 1: Command Line
+
+Generate a report from the terminal:
+
+```bash
+python main.py --company "Tesla"
+```
+
+The report is saved to `reports/{company}_{timestamp}.md` and the path is printed on completion.
+
+### Option 2: Web Interface (Streamlit)
+
+Launch the interactive web app:
+
+```bash
+streamlit run app.py
+```
+
+This opens a browser at `http://localhost:8501` where you can:
+- Enter a company name
+- Generate a report with one click
+- View the formatted report on the page
+- Download the report as a Markdown file
+
+The web app also saves a copy to `reports/`, identical to the CLI.
+
+### Setup (First Time)
+
+Before running either option:
+
+```bash
+# 1. Create and activate a virtual environment
+python -m venv venv
+source venv/Scripts/activate        # Windows (Git Bash)
+# source venv/bin/activate          # macOS / Linux
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Create a .env file with your API keys
+OPENAI_API_KEY=your_openai_key
+NEWS_API_KEY=your_newsapi_key
+FMP_API_KEY=your_fmp_key
+```
+
+API keys can be obtained free from [OpenAI](https://platform.openai.com), [NewsAPI](https://newsapi.org), and [Financial Modeling Prep](https://site.financialmodelingprep.com).
+
 
 ## Project Status
 
