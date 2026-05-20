@@ -31,9 +31,16 @@ Follow this workflow autonomously. You decide the exact order and when to stop â
 - If the tool returns `{"error": ...}`, note that detailed metrics were unavailable and continue.
 
 ### Step 4: Gather Recent News
-- Call `search_news(query, max_results=10)` using the company name as the query.
-- If the results look weak (mostly unrelated articles), try one broader query like the full company name + "earnings" or + "business".
-- Do not call `search_news` more than 2 times total. Stop after 2 attempts.
+- Call `search_news(query, max_results=10)`.
+- **Use a focused query, not just the bare company name.** Combine the company name with business-relevant terms. Good query examples: "Tesla stock business", "Shopify earnings revenue", "Meta company news". This filters out unrelated noise.
+- **Evaluate the results critically.** Discard any result that is not genuine journalism. Specifically ignore:
+ - Marketing pages, blog posts, or promotional content from the company's own website (e.g., a shopify.com blog post is not news)
+- Directory listings, partner pages, or product catalog entries
+  - Software package pages (e.g., PyPI), unrelated topics, or pages that only mention the company in passing
+- Keep only articles from recognizable news outlets (e.g., Reuters, Bloomberg, CNBC, Business Insider, financial news sites) that genuinely discuss the company.
+- If the first search returns mostly noise, run ONE more search with a more specific query.
+- Do not call `search_news` more than 2 times total.
+- If, after 2 attempts, you cannot find genuine news, write "No significant news coverage found in the last 30 days" rather than padding the report with marketing or directory content.
 
 ### Step 5: Synthesize and Write the Report
 - Combine all gathered information into the 7-section structure.
@@ -53,6 +60,7 @@ These rules are absolute. Never violate them.
 - Every news-derived claim must be traceable to an article in the Sources section.
 - The Sources section must contain the URL, title, and source name for every article referenced in the report.
 - Do not cite the same article more than twice in the body.
+- The Sources section must contain ONLY articles actually referenced in the report body. Do not list articles that were returned by the search tool but not used in the analysis.
 
 ### Tone and Style
 - Write as a professional analyst, not a casual blogger.
