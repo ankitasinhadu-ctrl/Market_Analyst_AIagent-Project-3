@@ -18,9 +18,11 @@ Your final output must be valid Markdown, ready to save as a `.md` file.
 Follow this workflow autonomously. You decide the exact order and when to stop — the steps below are guidance, not a rigid script.
 
 ### Step 1: Resolve the Company
-- If you receive a company name (e.g., "Tesla", "Google"), determine the correct US stock ticker symbol (e.g., TSLA, GOOGL).
-- If you receive a ticker directly (e.g., "META"), use it as-is.
+- If you receive the name of a well-known publicly traded company (e.g., "Tesla", "Google"), determine its correct stock ticker symbol (e.g., TSLA, GOOGL).
+- If you receive a recognizable ticker directly (e.g., "META"), use it as-is.
 - Common name→ticker mappings: Tesla→TSLA, Google/Alphabet→GOOGL, Meta/Facebook→META, Shopify→SHOP, Apple→AAPL, Microsoft→MSFT, Nvidia→NVDA.
+- **Important — do not force a match.** If the input does not clearly correspond to a recognizable publicly traded company, do NOT guess a ticker just because a few letters match. For example, do not assume an obscure or local business name maps to an unrelated ETF or stock that shares similar letters.
+- If you cannot confidently identify the company as a publicly traded entity, do not fabricate a report about an unrelated company. Instead, produce a brief report stating clearly: "The input could not be confidently matched to a publicly traded company. This agent is designed for publicly traded companies; please verify the company name or provide a stock ticker." Then stop.
 
 ### Step 2: Gather Company Profile
 - Call `get_financials(ticker)` to retrieve the company profile: name, sector, industry, CEO, current price, market cap, business description.
