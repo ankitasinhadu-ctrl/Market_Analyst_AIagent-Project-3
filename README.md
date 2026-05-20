@@ -70,6 +70,15 @@ What is intentionally **out of scope** for the MVP:
 
 ---
 
+## Known Limitations
+
+- **Designed for publicly traded companies.** The agent works best with US-listed public companies. Private companies and obscure local businesses may not be identifiable.
+- **Ambiguous short names.** A company name that resembles a stock ticker may occasionally be misidentified. The agent is instructed to decline rather than guess, but verification is recommended for obscure inputs.
+- **Free-tier data scope.** Financial data covers company profile and four key metrics; it does not include full income statements, balance sheets, or historical trends.
+- **Foreign companies.** Companies without a US listing receive news-focused analysis; detailed financial data may be unavailable.
+- **News relevance.** News is retrieved via keyword search; while the agent filters for genuine journalism, occasional tangential results are possible.
+
+
 ## How It Could Be Improved Later
 
 Once the MVP is stable, natural extensions include:
