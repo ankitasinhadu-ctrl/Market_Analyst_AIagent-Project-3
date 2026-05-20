@@ -97,6 +97,14 @@ Once the MVP is stable, natural extensions include:
 
 The agent can be run two ways — both use the same underlying engine.
 
+## Demo
+
+A screen recording of the Streamlit web interface in action is available here:
+
+📹 [Watch the demo video](docs/demo/agent_demo.webm)
+
+The video shows the full workflow: entering a company name, the agent autonomously gathering data, and the generated report rendering in the browser.
+
 ### Option 1: Command Line
 
 Generate a report from the terminal:
