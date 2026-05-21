@@ -10,6 +10,7 @@ import argparse
 import sys
 from src.agent import run_agent
 from src.report import save_report
+from src.tools.telegram import send_report_to_telegram
 
 
 def main():
@@ -22,7 +23,11 @@ def main():
         required=True,
         help="Company name or ticker (e.g., 'Tesla', 'GOOGL', 'Shopify').",
     )
-
+    parser.add_argument(
+        "--telegram",
+        action="store_true",
+        help="Also deliver the generated report to Telegram.",
+    )
     args = parser.parse_args()
     company = args.company.strip()
 
@@ -42,6 +47,16 @@ def main():
         print("✅ Report generated successfully!")
         print(f"   Company: {company}")
         print(f"   Saved to: {filepath}")
+
+        # Optionally deliver to Telegram
+        if args.telegram:
+            print("   Delivering to Telegram...")
+            delivered = send_report_to_telegram(company, report_text)
+            if delivered:
+                print("   ✅ Delivered to Telegram")
+            else:
+                print("   ⚠️  Telegram delivery failed (report still saved locally)")
+
         print("=" * 60)
 
     except ValueError as e:
