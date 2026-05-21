@@ -105,6 +105,16 @@ A screen recording of the Streamlit web interface in action is available here:
 
 The video shows the full workflow: entering a company name, the agent autonomously gathering data, and the generated report rendering in the browser.
 
+### Optional: Telegram Delivery
+
+Reports can be automatically delivered to a Telegram chat. Add the `--telegram` flag to the CLI command:
+
+```bash
+python main.py --company "Tesla" --telegram
+```
+
+This generates the report, saves it locally, and sends it as a file to the configured Telegram chat. Requires `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in `.env` (see `.env.example`). If Telegram credentials are not set, report generation proceeds normally and delivery is skipped.
+
 ### Option 1: Command Line
 
 Generate a report from the terminal:
