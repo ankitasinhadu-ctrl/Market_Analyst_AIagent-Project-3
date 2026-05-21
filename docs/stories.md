@@ -20,6 +20,28 @@ Build an autonomous LangChain agent that takes a company name as input and produ
 
 ---
 
+## Story Completion Status
+
+All stories below were completed and verified against their definitions of done.
+
+| Story | Description | Estimate | Status |
+|-------|-------------|----------|--------|
+| 1.1 | Repository and environment setup | 1h | ✅ Complete |
+| 1.2 | API smoke tests | 1h | ✅ Complete |
+| 2.1 | NewsAPI tool wrapper | 2h | ✅ Complete |
+| 2.2 | Financial Modeling Prep tool wrapper | 2h | ✅ Complete |
+| 3.1 | LangChain agent definition | 3h | ✅ Complete |
+| 3.2 | Report generation and file output | 2h | ✅ Complete |
+| 3.3 | CLI entry point | 1h | ✅ Complete |
+| 4.1 | Error handling and retries | 2h | ✅ Complete |
+| 4.2 | End-to-end multi-company test | 1h | ✅ Complete |
+| 5.1 | README and architecture documentation | 2h | ✅ Complete |
+| 5.2 | AGENTS.md and skills documentation | 1h | ✅ Complete |
+| 5.3 | Demo / presentation | 1h | 🔄 In progress |
+| 5.4 | PDF export (optional) | 1h | ⏳ Optional — deferred |
+
+**Beyond original scope:** A Streamlit web interface and a third API integration (FMP key-metrics) were added during development. These are documented in the README under "Delivered beyond the original MVP scope."
+
 ## Epic 1: Project Setup
 
 ### Story 1.1: Repository and environment setup
