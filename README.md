@@ -165,6 +165,4 @@ API keys can be obtained free from [OpenAI](https://platform.openai.com), [NewsA
 
 ## Project Status
 
-🚧 Currently in development. See `docs/stories.md` for sprint progress and `docs/architecture.md` for system design.
-
-Setup instructions, full architecture, and usage examples will be added once the MVP is complete.
+ompleted in 5 days with MVP.
